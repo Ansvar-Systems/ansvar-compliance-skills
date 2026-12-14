@@ -58,6 +58,38 @@ Team and Company. Level 2 (`cmmc_l2_self`) and the base type
 System Security Plan. Live availability is decided by `get_my_capabilities`
 and `list_workflow_types` before starting.
 
+## What the connector's tools can do
+
+The plugin ships no server of its own. It connects to the hosted Ansvar
+Gateway, and that connector brings the gateway's whole tool list, not only the
+tools these skills call. Which tools you see depends on your plan. Most of
+them only read: they search and fetch laws, standards, advisories and
+vulnerability records. These are the ones that create, change or delete
+something:
+
+- **Start, advance and cancel workflow runs.** `start_workflow` spends one run
+  from your monthly allowance. `submit_response` and `resume_workflow` store
+  your answers and move the run on. `cancel_workflow` ends a run for good; a
+  cancelled run cannot be resumed.
+- **Upload and store documents.** `register_document_text`,
+  `register_document_init` and `register_document_finalize` upload a document
+  you choose to your Ansvar document library, which is shared with your
+  organisation when you sign in as a member of one. `register_document`
+  attaches a stored document to a run.
+- **Detach and delete documents.** `unregister_document` detaches a document
+  from a run and leaves it in the library. `delete_my_document` permanently
+  deletes a document from the library, including one a colleague uploaded. It
+  cannot be undone and is available on Team and Company plans only.
+- **Record a review decision.** `record_review_decision` signs your accept or
+  reject decision on a proposed vulnerability disposition (Team and Company
+  plans only).
+- **Produce reports and exports.** `generate_report`, `export_vex` and
+  `export_audit_package` return a report, a VEX file or an audit bundle to
+  your agent, some as short-lived download links.
+
+No gateway tool sends email or messages, publishes anything publicly, makes a
+payment or purchase, or changes who has access to your account.
+
 ## What it sends
 
 The plugin contains three skill files and a gateway connection. It runs no
