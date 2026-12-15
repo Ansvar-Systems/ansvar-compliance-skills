@@ -27,13 +27,8 @@ The CMMC Phase 2 requirements were suspended in July 2026 pending a Department o
 
 ## Install
 
-In Claude Code:
-
-```text
-/plugin marketplace add Ansvar-Systems/ansvar-compliance-skills
-/plugin install ansvar-cmmc@ansvar-compliance-skills
-/reload-plugins
-```
+Install it from Claude's plugin directory. For other ways to install, see the
+[documentation](https://ansvar.eu/docs/agent-skills).
 
 ## Try it
 
@@ -46,7 +41,7 @@ In Claude Code:
 
 ## What you need
 
-The plugin declares the Ansvar Gateway MCP connector in `.mcp.json`
+The plugin declares the Ansvar Gateway MCP connector
 (`https://gateway.ansvar.eu/mcp`). Connect it and sign in with your Ansvar
 account through OAuth. Account registration uses a business email at
 [ansvar.eu](https://ansvar.eu).
